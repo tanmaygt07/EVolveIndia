@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Adoption Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>EV Adoption Trends Dashboard</h1>
+            <p>Analyzing and Predicting India's EV Market</p>
+            <div class="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="theme-switch">
+                    <span class="slider round"></span>
+                </label>
+                <i class="fas fa-moon"></i>
+            </div>
+        </div>
+        <div class="quick-stats">
+            <div class="stat-card" data-aos="fade-up">
+                <i class="fas fa-car-battery"></i>
+                <h3>Total EVs</h3>
+                <p class="stat-number">125,000+</p>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-charging-station"></i>
+                <h3>Charging Stations</h3>
+                <p class="stat-number">2,500+</p>
+            </div>
+            <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Cities Covered</h3>
+                <p class="stat-number">50+</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="chart-nav">
+        <div class="scroll-indicator scroll-left">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+        <ul>
+            <li><a href="#salesTrend" class="nav-link active" data-chart="salesTrend"><i class="fas fa-chart-line"></i>Sales Trend</a></li>
+            <li><a href="#clusteringChart" class="nav-link" data-chart="clusteringChart"><i class="fas fa-project-diagram"></i>Maker Clusters</a></li>
+            <li><a href="#chargingStations" class="nav-link" data-chart="chargingStations"><i class="fas fa-charging-station"></i>Charging Stations</a></li>
+            <li><a href="#genderDistribution" class="nav-link" data-chart="genderDistribution"><i class="fas fa-users"></i>Gender Distribution</a></li>
+            <li><a href="#ageDistribution" class="nav-link" data-chart="ageDistribution"><i class="fas fa-user-clock"></i>Age Distribution</a></li>
+            <li><a href="#metroCities" class="nav-link" data-chart="metroCities"><i class="fas fa-city"></i>Metro Cities</a></li>
+            <li><a href="#futurePredictions" class="nav-link" data-chart="futurePredictions"><i class="fas fa-forward"></i>Future Predictions</a></li>
+            <li><a href="#topCategories" class="nav-link" data-chart="topCategories"><i class="fas fa-tags"></i>Top Categories</a></li>
+        </ul>
+        <div class="scroll-indicator scroll-right">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </nav>
+    <div class="container">
+        <!-- Main Metrics -->
+        <div class="chart-container full-width active" data-aos="fade-up" data-insight="Sales have shown exponential growth from 2015 to 2024, with a remarkable 2200% increase. The steepest growth occurred between 2020-2022, indicating growing consumer confidence in EV technology and improved infrastructure.">
+            <h2><i class="fas fa-chart-line"></i> EV Sales Over Time (2015-2024)</h2>
+            <canvas id="salesTrend"></canvas>
+        </div>
+
+        <!-- K-means Clustering -->
+        <div class="chart-container full-width" data-aos="fade-up" data-insight="Analysis of EV maker clusters reveals three distinct patterns: Cluster 0 (red) shows modest but steady growth among mainstream manufacturers, Cluster 1 (blue) represents market leaders with exceptional high growth trajectories, while Cluster 2 (green) shows irregular patterns indicating experimental or niche players in the market. This clustering helps identify market positioning and growth strategies among different EV manufacturers.">
+            <h2><i class="fas fa-project-diagram"></i> EV Makers Clustered by Sales Trend</h2>
+            <canvas id="clusteringChart"></canvas>
+        </div>
+
+        <!-- Charging Stations -->
+        <div class="chart-container" data-aos="fade-up" data-insight="Maharashtra leads with 250 charging stations, followed by Tamil Nadu and Karnataka. The top 3 states account for 52% of all charging infrastructure, suggesting a need for more balanced distribution across other states.">
+            <h2><i class="fas fa-plug"></i> EV Charging Stations by State</h2>
+            <canvas id="chargingStations"></canvas>
+        </div>
+
+        <!-- Gender Distribution -->
+        <div class="chart-container" data-aos="fade-up" data-insight="Male buyers dominate EV purchases at 60%, while females represent 37%. The purchase-to-consideration ratio is higher for females (69%) compared to males (70%), indicating similar adoption rates across genders when actively considering EVs.">
+            <h2><i class="fas fa-users"></i> EV Purchase by Gender</h2>
+            <canvas id="genderDistribution"></canvas>
+        </div>
+
+        <!-- Age Distribution -->
+        <div class="chart-container" data-aos="fade-up" data-insight="The 26-35 age group leads EV adoption with 150 purchases, showing strong interest among young professionals. Interestingly, the 60+ age group shows the highest purchase-to-consideration ratio at 71%, indicating strong buying intent when interested.">
+            <h2><i class="fas fa-user-clock"></i> EV Purchase by Age Group</h2>
+            <canvas id="ageDistribution"></canvas>
+        </div>
+
+        <!-- Metro Cities Distribution -->
+        <div class="chart-container" data-aos="fade-up" data-insight="Bangalore leads metro city adoption with 60 purchases, followed closely by Kolkata and Pune. The top 5 cities account for 49% of urban EV purchases, with a notably even distribution among major tech hubs.">
+            <h2><i class="fas fa-city"></i> EV Purchases in Metro Cities</h2>
+            <canvas id="metroCities"></canvas>
+        </div>
+
+        <!-- Future Predictions -->
+        <div class="chart-container" data-aos="fade-up" data-insight="Projections suggest a 77% growth in EV sales from 2025 to 2029. The consistent upward trend indicates sustained market confidence, with an expected acceleration in adoption rates post-2026.">
+            <h2><i class="fas fa-forward"></i> Future EV Adoption Predictions</h2>
+            <canvas id="futurePredictions"></canvas>
+        </div>
+
+        <!-- Top Categories -->
+        <div class="chart-container" data-aos="fade-up" data-insight="4-wheelers dominate with 36% market share, followed by 2-wheelers at 28%. The strong showing of 3-wheelers (16%) suggests significant commercial/fleet adoption. LMV and MMV segments show potential for growth.">
+            <h2><i class="fas fa-tags"></i> Top EV Categories</h2>
+            <canvas id="topCategories"></canvas>
+        </div>
+    </div>
+
+    <!-- Comparison Controls -->
+    <div class="comparison-controls">
+        <button id="toggleComparison"><i class="fas fa-columns"></i>Compare Charts</button>
+        <select class="select-chart" id="chartSelect1" style="display: none;">
+            <option value="">Select Chart 1</option>
+            <option value="salesTrend">Sales Trend</option>
+            <option value="clusteringChart">Maker Clusters</option>
+            <option value="chargingStations">Charging Stations</option>
+            <option value="genderDistribution">Gender Distribution</option>
+            <option value="ageDistribution">Age Distribution</option>
+            <option value="metroCities">Metro Cities</option>
+            <option value="futurePredictions">Future Predictions</option>
+            <option value="topCategories">Top Categories</option>
+        </select>
+        <select class="select-chart" id="chartSelect2" style="display: none;">
+            <option value="">Select Chart 2</option>
+            <option value="salesTrend">Sales Trend</option>
+            <option value="clusteringChart">Maker Clusters</option>
+            <option value="chargingStations">Charging Stations</option>
+            <option value="genderDistribution">Gender Distribution</option>
+            <option value="ageDistribution">Age Distribution</option>
+            <option value="metroCities">Metro Cities</option>
+            <option value="futurePredictions">Future Predictions</option>
+            <option value="topCategories">Top Categories</option>
+        </select>
+    </div>
+
+    <!-- Insights Modal -->
+    <div class="modal" id="insightsModal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Key Insights</h2>
+            <p id="modalText"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p> 2025 EV Adoption Dashboard | <a href="#" id="exportData"><i class="fas fa-download"></i> Export Data</a></p>
+    </footer>
+</body>
+</html>
